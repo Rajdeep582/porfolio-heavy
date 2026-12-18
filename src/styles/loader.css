@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Boot / loader — compositor-only motion (transform + opacity).
+   ========================================================================== */
+.boot {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(1.2rem, 3vh, 2rem);
+  background: radial-gradient(80% 70% at 50% 45%, #0a1024 0%, #05070d 55%, #020308 100%);
+  overflow: hidden;
+  clip-path: none;
+}
+
+/* Starfield: tiled dots on oversized layers that drift (no repaint). */
+.boot__stars {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(1px 1px at 140px 80px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 90px 160px, rgba(180, 220, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 200px 220px, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 260px 120px, rgba(255, 230, 190, 0.7), transparent);
+  background-size: 300px 300px;
+  animation: boot-drift 60s linear infinite;
+  opacity: 0.75;
+}
+.boot__stars--far {
+  background-size: 180px 180px;
+  opacity: 0.35;
+  animation-duration: 110s;
+  animation-direction: reverse;
+}
+@keyframes boot-drift {
+  to { transform: translate3d(-300px, -150px, 0); }
+}
+
+.boot__core {
+  position: relative;
+  width: clamp(220px, 36vmin, 330px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+/* Planet: lit sphere + atmosphere + city-light speckle, slowly turning shading. */
+.boot__planet {
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(160, 210, 255, 0.5), transparent 40%),
+    radial-gradient(circle at 50% 50%, #133463 0%, #0a1a36 55%, #050b19 100%);
+  box-shadow:
+    inset -14px -10px 26px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(120, 190, 255, 0.25),
+    0 0 26px 4px rgba(62, 160, 255, 0.35),
+    0 0 70px 10px rgba(62, 242, 255, 0.12);
+  animation: boot-breathe 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+.boot__planet::before {
+  /* City lights drifting across the night side (slow turn of the planet). */
+  content: '';
+  position: absolute;
+  inset: 0 -100% 0 0;
+  background:
+    radial-gradient(2px 2px at 12% 58%, #ffcf8a, transparent),
+    radial-gradient(1.5px 1.5px at 16% 62%, #ffcf8a, transparent),
+    radial-gradient(2.5px 2.5px at 22% 55%, #ffe0a8, transparent),
+    radial-gradient(1.5px 1.5px at 28% 66%, #ffcf8a, transparent),
+    radial-gradient(2px 2px at 33% 48%, #ffcf8a, transparent),
+    radial-gradient(1.5px 1.5px at 38% 72%, #ffcf8a, transparent),
+    radial-gradient(2px 2px at 62% 58%, #ffcf8a, transparent),
+    radial-gradient(1.5px 1.5px at 66% 62%, #ffcf8a, transparent),
+    radial-gradient(2.5px 2.5px at 72% 55%, #ffe0a8, transparent),
+    radial-gradient(1.5px 1.5px at 78% 66%, #ffcf8a, transparent),
+    radial-gradient(2px 2px at 83% 48%, #ffcf8a, transparent),
+    radial-gradient(1.5px 1.5px at 88% 72%, #ffcf8a, transparent),
+    radial-gradient(40% 25% at 25% 40%, rgba(120, 170, 230, 0.18), transparent 70%),
+    radial-gradient(40% 25% at 75% 40%, rgba(120, 170, 230, 0.18), transparent 70%);
+  animation: boot-turn 9s linear infinite;
+  opacity: 0.9;
+}
+@keyframes boot-turn {
+  to { transform: translateX(-50%); }
+}
+.boot__planet::after {
+  /* Thin sunrise crescent on the limb */
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, transparent 0 62%, rgba(255, 210, 140, 0.55) 72%, transparent 82%);
+  -webkit-mask: radial-gradient(circle, transparent 64%, #000 66%, #000 70%, transparent 72%);
+  mask: radial-gradient(circle, transparent 64%, #000 66%, #000 70%, transparent 72%);
+}
+@keyframes boot-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+.boot__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Tick dial: an HTML layer so its rotation runs on the compositor even while JS is busy. */
+.boot__dial {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(232, 236, 245, 0.3) 0 0.6deg, transparent 0.6deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent 89%, #000 89.5%, #000 95%, transparent 95.5%);
+  mask: radial-gradient(circle, transparent 89%, #000 89.5%, #000 95%, transparent 95.5%);
+  animation: boot-spin 40s linear infinite;
+  will-change: transform;
+}
+.boot__track {
+  fill: none;
+  stroke: rgba(232, 236, 245, 0.08);
+  stroke-width: 2;
+}
+.boot__arc {
+  fill: none;
+  stroke: url(#boot-grad);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 110px 110px;
+  filter: drop-shadow(0 0 6px rgba(62, 242, 255, 0.6));
+}
+.boot__sat {
+  transform-origin: 110px 110px;
+}
+.boot__sat circle {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px #3ef2ff);
+}
+.boot__orbit {
+  fill: none;
+  stroke: rgba(232, 236, 245, 0.12);
+  stroke-dasharray: 2 5;
+  transform: rotate(-18deg);
+  transform-origin: 110px 110px;
+}
+.boot__moon {
+  fill: #ffd27a;
+  filter: drop-shadow(0 0 5px #ffd27a);
+}
+@keyframes boot-spin {
+  to { transform: rotate(360deg); }
+}
+
+.boot__name {
+  display: flex;
+  font-size: clamp(1.5rem, 1rem + 2.6vw, 2.8rem);
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+  color: #f1f4fa;
+  white-space: nowrap;
+}
+.boot__name span {
+  opacity: 0.08;
+  transform: translateY(6px);
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out), color 500ms;
+}
+.boot__name span.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.boot__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+.boot__step {
+  min-width: 18ch;
+  text-align: right;
+}
+.boot__step.is-in {
+  animation: boot-step 420ms var(--ease-out);
+}
+@keyframes boot-step {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.boot__pct {
+  color: #e8ecf5;
+  font-variant-numeric: tabular-nums;
+  min-width: 5ch;
+}
+.boot__skip {
+  position: absolute;
+  bottom: calc(var(--hud-inset) + 0.5rem);
+  right: calc(var(--hud-inset) + 0.5rem);
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(232, 236, 245, 0.14);
+  border-radius: 999px;
+  background: rgba(5, 7, 13, 0.6);
+  transition: color 200ms, border-color 200ms;
+}
+.boot__skip:hover {
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot__stars,
+  .boot__planet,
+  .boot__planet::before,
+  .boot__dial {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Quiet HUD: the chapter rail and progress line appear only while scrolling
+   (or on hover/focus), so the first frame is just space, Earth and the name.
+   ========================================================================== */
+:root:not(.is-fallback) .altimeter,
+:root:not(.is-fallback) .progress-line {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+:root:not(.is-fallback) .altimeter.is-scrolling,
+:root:not(.is-fallback) .progress-line.is-scrolling,
+:root:not(.is-fallback) .altimeter:hover,
+:root:not(.is-fallback) .altimeter:focus-within {
+  opacity: 1;
+  transition-duration: 250ms;
+}
+/* Film chrome (corners, REC, timecode) stays off the opening frame. */
+.viewfinder {
+  transition: opacity 600ms var(--ease-out);
+}
+.viewfinder.is-hidden {
+  opacity: 0;
+}

@@ -1,0 +1,63 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/SpaceGrotesk-Var.woff2') format('woff2-variations');
+  font-weight: 300 700;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Var.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Var.woff2') format('woff2-variations');
+  font-weight: 100 800;
+  font-display: block;
+}
+
+:root {
+  --space: #05070d;
+  --navy: #0b1020;
+  --navy-2: #121a30;
+  --signal: #3ef2ff;
+  --signal-dim: rgba(62, 242, 255, 0.35);
+  --signal-faint: rgba(62, 242, 255, 0.12);
+  --amber: #ffb547;
+  --crimson: #ff3d5a;
+  --text: #e8ecf5;
+  --text-2: #8a93a8;
+  --line: rgba(232, 236, 245, 0.16);
+  --line-strong: rgba(232, 236, 245, 0.32);
+
+  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Type scale (ratio 1.333, base 16) */
+  --fs-micro: 0.6875rem;
+  --fs-small: 0.8125rem;
+  --fs-body: 1rem;
+  --fs-lead: 1.25rem;
+  --fs-h3: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  --fs-h2: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem);
+  --fs-display: clamp(3.4rem, 1rem + 11vw, 13rem);
+
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --hud-inset: clamp(0.9rem, 0.5rem + 1.4vw, 2rem);
+  --rail-w: 120px;
+
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-expo: cubic-bezier(0.87, 0, 0.13, 1);
+
+  --z-canvas: 0;
+  --z-veil: 1;
+  --z-content: 2;
+  --z-hud: 20;
+  --z-menu: 40;
+  --z-overlay: 50;
+  --z-cursor: 70;
+  --z-loader: 80;
+  --z-grain: 90;
+}

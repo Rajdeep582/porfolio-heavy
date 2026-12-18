@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#FFD27A" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#05070D"/>
+    </radialGradient>
+    <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#3EF2FF" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#p)"/>
+  <g transform="translate(260 150)">
+    <rect width="1080" height="660" rx="18" fill="#0B1020" stroke="#FFD27A" stroke-opacity="0.6" stroke-width="2"/>
+    <rect width="1080" height="48" rx="18" fill="#121a30"/>
+    <circle cx="34" cy="24" r="7" fill="#FF3D5A" opacity="0.7"/><circle cx="58" cy="24" r="7" fill="#FFD27A" opacity="0.7"/><circle cx="82" cy="24" r="7" fill="#3EF2FF" opacity="0.7"/>
+    <rect x="60" y="110" width="420" height="34" rx="4" fill="#E8ECF5" opacity="0.18"/>
+    <rect x="60" y="164" width="300" height="18" rx="4" fill="#8A93A8" opacity="0.22"/>
+    <rect x="60" y="196" width="360" height="18" rx="4" fill="#8A93A8" opacity="0.16"/>
+    <rect x="600" y="100" width="420" height="300" rx="10" fill="none" stroke="#FFD27A" stroke-opacity="0.35" stroke-dasharray="8 8"/>
+    <rect x="60" y="460" width="300" height="140" rx="10" fill="#E8ECF5" opacity="0.05"/>
+    <rect x="390" y="460" width="300" height="140" rx="10" fill="#E8ECF5" opacity="0.05"/>
+    <rect x="720" y="460" width="300" height="140" rx="10" fill="#E8ECF5" opacity="0.05"/>
+  </g>
+  <text x="800" y="905" fill="#E8ECF5" fill-opacity="0.75" font-family="monospace" font-size="30" letter-spacing="8" text-anchor="middle">PROJECT PREVIEW · JEWELLERY COMMERCE</text>
+</svg>

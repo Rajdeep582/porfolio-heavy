@@ -1,0 +1,15 @@
+node_modules
+dist
+.env*
+!.env.example
+.vercel
+*.log
+portfolio-src.tgz
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# Local scratch and backup archives
+_to_delete/
+Claude outputs/
